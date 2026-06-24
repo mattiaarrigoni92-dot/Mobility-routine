@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Routine Mobilità & Postura — Arrampicata</title>
+<style>
+  :root{
+    --bg:#0f1419;
+    --panel:#1a212b;
+    --panel2:#222c38;
+    --accent:#5ec8a3;
+    --accent2:#f0a35e;
+    --text:#e7edf3;
+    --muted:#8b9aab;
+    --line:#2c3744;
+    --warm:#f0a35e;
+    --focus:#7aa2f7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#0f1419,#141c26);
+    color:var(--text);
+    min-height:100vh;
+    padding:24px 16px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header.top{text-align:center;margin-bottom:22px}
+  header.top h1{font-size:26px;font-weight:700;letter-spacing:-.5px}
+  header.top p{color:var(--muted);margin-top:6px;font-size:14px}
+  .meta{display:flex;gap:18px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .meta span{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .meta b{color:var(--text);font-weight:600}
+
+  /* Player */
+  .player{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 24px;
+    margin-bottom:20px;
+    box-shadow:0 10px 40px rgba(0,0,0,.3);
+  }
+  .ring-wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center}
+  .ring{position:relative;width:170px;height:170px;flex-shrink:0}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .time{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .ring .time .big{font-size:42px;font-weight:700;font-variant-numeric:tabular-nums}
+  .ring .time .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+  .now{flex:1;min-width:240px}
+  .tagline{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+  .now h2{font-size:24px;line-height:1.2;margin-bottom:10px}
+  .now .desc{color:var(--muted);font-size:14.5px;line-height:1.55}
+  .now .cue{
+    margin-top:12px;background:var(--panel2);border-left:3px solid var(--accent);
+    padding:9px 13px;border-radius:0 8px 8px 0;font-size:13.5px;color:#cdd9e5;
+  }
+  .now .cue b{color:var(--accent)}
+  .video-btn{
+    margin-top:14px;display:inline-flex;align-items:center;gap:8px;
+    background:#ff000018;color:#ff5c5c;border:1px solid #ff000033;
+    padding:9px 16px;border-radius:9px;font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;
+    transition:.15s;
+  }
+  .video-btn:hover{background:#ff000026}
+
+  /* Controls */
+  .controls{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+  button{
+    font-family:inherit;cursor:pointer;border:none;border-radius:11px;
+    font-size:15px;font-weight:600;transition:.15s;
+  }
+  .btn-main{
+    background:var(--accent);color:#0a1410;padding:13px 34px;font-size:16px;
+  }
+  .btn-main:hover{filter:brightness(1.08)}
+  .btn-sec{
+    background:var(--panel2);color:var(--text);padding:13px 20px;border:1px solid var(--line);
+  }
+  .btn-sec:hover{background:#2b3947}
+  .btn-sec:disabled{opacity:.4;cursor:not-allowed}
+
+  .progressbar{height:6px;background:var(--panel2);border-radius:6px;margin-top:22px;overflow:hidden}
+  .progressbar > div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .3s}
+  .step-count{text-align:center;color:var(--muted);font-size:12.5px;margin-top:10px}
+
+  /* options */
+  .opts{display:flex;gap:18px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .opts label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none}
+  .opts input{accent-color:var(--accent);width:15px;height:15px}
+
+  /* List */
+  .list h3{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:26px 4px 12px;font-weight:700}
+  .block{margin-bottom:8px}
+  .block-head{
+    display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;
+    font-weight:700;font-size:14.5px;cursor:default;
+  }
+  .dot{width:9px;height:9px;border-radius:50%}
+  .block-time{margin-left:auto;color:var(--muted);font-weight:500;font-size:13px}
+  .ex{
+    display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;
+    background:var(--panel);border:1px solid transparent;margin:4px 0;cursor:pointer;transition:.12s;
+  }
+  .ex:hover{border-color:var(--line);background:var(--panel2)}
+  .ex.active{border-color:var(--accent);background:var(--panel2)}
+  .ex.done .ex-name{color:var(--muted);text-decoration:line-through}
+  .ex-idx{
+    width:26px;height:26px;border-radius:50%;background:var(--panel2);
+    display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);flex-shrink:0;font-weight:600;
+  }
+  .ex.active .ex-idx{background:var(--accent);color:#0a1410}
+  .ex.done .ex-idx{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+  .ex-name{flex:1;font-size:14.5px}
+  .ex-side{font-size:11px;color:var(--warm);background:rgba(240,163,94,.12);padding:2px 7px;border-radius:5px;margin-left:6px}
+  .ex-vid{
+    color:#ff5c5c;font-size:16px;text-decoration:none;padding:2px 6px;border-radius:6px;flex-shrink:0;
+    opacity:.75;transition:.12s;
+  }
+  .ex-vid:hover{opacity:1;background:#ff000018}
+  .ex-dur{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+
+  /* evidence panel */
+  .evidence{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:26px;overflow:hidden}
+  .ev-toggle{
+    width:100%;text-align:left;background:transparent;color:var(--text);
+    padding:16px 20px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;
+  }
+  .ev-toggle:hover{background:var(--panel2)}
+  .ev-toggle .chev{margin-left:auto;transition:.2s;color:var(--muted)}
+  .ev-toggle.open .chev{transform:rotate(180deg)}
+  .ev-body{display:none;padding:4px 22px 22px;font-size:13.8px;line-height:1.62;color:#cdd9e5}
+  .ev-body.open{display:block}
+  .ev-body h4{color:var(--accent);font-size:13.5px;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 7px}
+  .ev-body p{margin-bottom:9px}
+  .ev-body .verdict{background:var(--panel2);border-left:3px solid var(--accent);padding:11px 14px;border-radius:0 8px 8px 0;margin-top:8px}
+  .ev-body a{color:var(--focus);text-decoration:none}
+  .ev-body a:hover{text-decoration:underline}
+  .ev-body .refs{font-size:12px;color:var(--muted);margin-top:14px}
+  .ev-body .refs a{display:block;margin:3px 0}
+  .ev-body b{color:#e7edf3}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;line-height:1.6}
+  .legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .legend span{display:flex;align-items:center;gap:6px;font-size:12px}
+
+  @media(max-width:560px){
+    .ring{width:140px;height:140px}
+    .ring .time .big{font-size:34px}
+    .now h2{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>🧗 Mobilità &amp; Postura per Arrampicata</h1>
+    <p>Routine completa, tutte le articolazioni — focus polsi, caviglie, schiena, cervicale e spalle chiuse</p>
+    <div class="meta">
+      <span>⏱ <b id="totalTime">~20 min</b></span>
+      <span>🧩 <b id="exCount">0 esercizi</b></span>
+      <span>▶️ <b>Video per ogni esercizio</b></span>
+    </div>
+  </header>
+
+  <div class="player">
+    <div class="ring-wrap">
+      <div class="ring">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="76" stroke="#2c3744" stroke-width="11" fill="none"/>
+          <circle id="ringFg" cx="85" cy="85" r="76" stroke="#5ec8a3" stroke-width="11" fill="none"
+                  stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="0"/>
+        </svg>
+        <div class="time">
+          <div class="big" id="clock">0:30</div>
+          <div class="lbl" id="phaseLbl">Pronti?</div>
+        </div>
+      </div>
+      <div class="now">
+        <div class="tagline" id="tagline">Blocco 1</div>
+        <h2 id="exName">Premi Avvia per iniziare</h2>
+        <div class="desc" id="exDesc">La routine ti guida esercizio per esercizio con timer automatico. Puoi mettere in pausa, saltare avanti/indietro o cliccare un esercizio nella lista. Ogni esercizio ha un video dimostrativo.</div>
+        <div class="cue" id="exCue" style="display:none"></div>
+        <a class="video-btn" id="videoBtn" target="_blank" rel="noopener" style="display:none">▶ Guarda come si esegue</a>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-sec" id="prevBtn" disabled>⏮ Prec</button>
+      <button class="btn-main" id="playBtn">▶ Avvia</button>
+      <button class="btn-sec" id="nextBtn">Salta ⏭</button>
+    </div>
+
+    <div class="opts">
+      <label><input type="checkbox" id="soundOpt" checked> Suono di transizione</label>
+      <label><input type="checkbox" id="autoOpt" checked> Avanzamento automatico</label>
+      <label><input type="checkbox" id="restOpt" checked> Recupero 15s tra esercizi</label>
+    </div>
+
+    <div class="progressbar"><div id="progFill"></div></div>
+    <div class="step-count" id="stepCount">—</div>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="evidence">
+    <button class="ev-toggle" id="evToggle">📚 Note scientifiche &amp; validità del programma <span class="chev">▾</span></button>
+    <div class="ev-body" id="evBody">
+      <p>Questa routine è costruita su revisioni sistematiche e RCT recenti. Ecco le linee guida principali e come il programma le rispetta.</p>
+
+      <h4>Mobilità &amp; stretching</h4>
+      <p>Lo stretching statico aumenta in modo affidabile il ROM se ripetuto per <b>≥2 settimane</b>; dose raccomandata <b>30–60 s per muscolo</b>. In riscaldamento è preferibile il lavoro dinamico (lo statico prolungato riduce momentaneamente forza e potenza). La <b>costanza</b> conta più di volume e frequenza.</p>
+      <div class="verdict">✅ Le durate (25–45 s) e il mix mobilità dinamica + allunghi statici sono in linea. Gli allunghi lunghi degli avambracci, se usi la routine prima di scalare, è meglio tenerli brevi o spostarli a fine sessione.</div>
+
+      <h4>Postura: spalle protratte / "upper crossed syndrome"</h4>
+      <p>Gli RCT mostrano che la correzione richiede <b>6–8 settimane, ~3 volte/settimana</b>, combinando: allungare i muscoli accorciati (pettorali, trapezio superiore, elevatore scapola), <b>rinforzare</b> i deboli (trapezio medio/inferiore, dentato anteriore, romboidi, flessori profondi del collo) e mobilizzare il torace. La <b>stabilizzazione scapolare</b> è la componente più supportata.</p>
+      <div class="verdict">✅ Il programma copre allungamento (doorway/pec), mobilità toracica (cat-cow, open book, wall angels) e ora un <b>blocco di rinforzo</b> (prone cobra, serratus wall slide, Y-T raise, chin tuck attivo) che indirizza proprio i muscoli deboli. Per risultati posturali reali va eseguita con regolarità per qualche settimana — una sessione singola non basta.</div>
+
+      <h4>Arrampicata: polsi &amp; dita</h4>
+      <p>Dita e polsi sono gli infortuni più comuni. Riscaldamento e taping <b>da soli</b> non hanno dimostrato di prevenirli: contano il <b>carico graduale</b> delle dita e il rinforzo degli antagonisti (estensori del polso, rotatori di spalla, muscoli scapolari).</p>
+      <div class="verdict">✅ Focus su polsi ed estensori presente. ⚠️ Se la usi come warm-up pre-scalata, aggiungi una rampa di prese da facili a difficili prima dei tiri duri: la mobilità da sola non sostituisce il carico progressivo.</div>
+
+      <h4>Caviglie</h4>
+      <p>Il knee-to-wall è il metodo validato per la dorsiflessione; una mobilità ridotta è legata a maggior rischio di infortunio e migliora con il riscaldamento ripetuto.</p>
+      <div class="verdict">✅ Esercizio scelto correttamente.</div>
+
+      <h4>In sintesi</h4>
+      <p>Routine solida e coerente con l'evidenza per mobilità e mobilità posturale; con il blocco di rinforzo aggiunto diventa anche un programma <b>correttivo</b> per le spalle chiuse — a patto di eseguirla <b>3+ volte/settimana per 6–8 settimane</b>.</p>
+
+      <div class="refs">
+        Fonti principali:
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866/" target="_blank" rel="noopener">Chronic effects of stretching on ROM — meta-analysis (2023)</a>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10645614/" target="_blank" rel="noopener">Acute effects of stretching techniques on ROM — meta-analysis</a>
+        <a href="https://link.springer.com/article/10.1186/s12891-024-07224-4" target="_blank" rel="noopener">Therapeutic exercise for forward head / rounded shoulder (UCS) — systematic review</a>
+        <a href="https://doi.org/10.3233/BMR-200088" target="_blank" rel="noopener">Scapular stabilization exercises on posture — RCT (Nitayarak 2021)</a>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10583860/" target="_blank" rel="noopener">Physiotherapeutic interventions for UCS — meta-analysis</a>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10756908/" target="_blank" rel="noopener">Injury prevention for overuse injuries in climbers — systematic review</a>
+        <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6843671/" target="_blank" rel="noopener">Warm-up &amp; ankle injury prevention — RCT</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="legend" id="legend"></div>
+    <p style="margin-top:12px">Respira sempre lento e profondo. Nessun movimento deve dare dolore acuto: cerca tensione gestibile, mai fitte.<br>
+    Tocca l'icona ▶ accanto a un esercizio per aprire un video dimostrativo. Costruito per te, Mattia.</p>
+  </footer>
+</div>
+
+<script>
+const ROUTINE = [
+  { block:"Mobilità generale", color:"#5ec8a3", items:[
+    {name:"Cerchi del collo lenti", dur:30, q:"neck circles mobility exercise", desc:"In piedi, disegna cerchi ampi e lenti con la testa, 3 per senso. Mento che sfiora il petto, mai forzare all'indietro.", cue:"Movimento lento e controllato, rilascia le spalle."},
+    {name:"Circonduzioni spalle", dur:30, q:"shoulder circles warm up exercise", desc:"Spalle in cerchio: 5 grandi indietro, poi 5 avanti. Esagera la fase posteriore per aprire il petto.", cue:"Insisti sui cerchi <b>all'indietro</b>: aprono le spalle chiuse."},
+    {name:"Cerchi dei polsi", dur:30, q:"wrist circles warm up mobility", desc:"Mani intrecciate, ruota i polsi in entrambi i sensi disegnando cerchi completi.", cue:"Ampiezza massima senza dolore."},
+    {name:"Cerchi anche e ginocchia", dur:30, q:"hip circles mobility warm up", desc:"Mani sui fianchi, cerchi ampi col bacino (3 per senso), poi ginocchia unite e piccoli cerchi.", cue:"Ginocchia morbide, bacino mobile."},
+    {name:"Cerchi delle caviglie", dur:30, q:"ankle circles mobility exercise", desc:"In equilibrio su una gamba (o seduto), ruota la caviglia sollevata, poi cambia lato.", cue:"Disegna un cerchio grande con l'alluce, 15s per lato."},
+  ]},
+  { block:"Polsi (climbing focus)", color:"#7aa2f7", items:[
+    {name:"Estensione polsi a terra", dur:40, q:"wrist extension stretch on floor climbers", desc:"In quadrupedia, palmi a terra con le dita rivolte verso le ginocchia. Sposta lentamente il peso indietro per allungare l'avambraccio interno.", cue:"Carico graduale, palmi ben aderenti."},
+    {name:"Flessione polsi (dorso a terra)", dur:40, q:"wrist flexion stretch back of hands floor", desc:"In quadrupedia, appoggia il <b>dorso</b> delle mani a terra con le dita verso le ginocchia. Spingi delicatamente in avanti.", cue:"Apri solo finché senti tensione, non dolore."},
+    {name:"Stretch flessori avambraccio", dur:40, side:true, q:"forearm flexor stretch wrist", desc:"Braccio teso davanti, palmo in avanti. Con l'altra mano tira indietro le dita.", cue:"Gomito esteso, allunga tutto l'avambraccio."},
+    {name:"Stretch estensori avambraccio", dur:40, side:true, q:"forearm extensor stretch wrist", desc:"Braccio teso, polso flesso verso il basso (palmo verso di te). Tira dolcemente il dorso della mano.", cue:"Senti la parte esterna dell'avambraccio."},
+    {name:"Prono-supinazione attiva", dur:30, q:"forearm pronation supination exercise", desc:"Gomiti al fianco a 90°, ruota gli avambracci palmo su / palmo giù in modo controllato e completo.", cue:"Ampiezza piena, lavora la rigidità da presa."},
+  ]},
+  { block:"Caviglie", color:"#f0a35e", items:[
+    {name:"Dorsiflessione al muro (knee-to-wall)", dur:40, side:true, q:"knee to wall ankle mobility test", desc:"Piede a pochi cm dal muro, spingi il ginocchio verso il muro tenendo il tallone a terra.", cue:"Tallone <b>incollato</b> a terra, ginocchio oltre le dita."},
+    {name:"Sollevamenti sui talloni (calf)", dur:40, q:"standing calf raises exercise", desc:"In piedi, sali lentamente sulle punte e scendi controllato. Attiva e allunga il polpaccio.", cue:"Salita 2s, discesa 2s."},
+    {name:"Squat profondo (deep squat hold)", dur:45, q:"deep squat hold mobility", desc:"Scendi in accosciata completa, talloni a terra, gomiti che spingono le ginocchia in fuori.", cue:"Petto alto, schiena lunga, respira nella posizione."},
+  ]},
+  { block:"Colonna toracica & postura", color:"#5ec8a3", items:[
+    {name:"Cat-Cow", dur:45, q:"cat cow exercise spine mobility", desc:"In quadrupedia alterna inarcamento (petto aperto) e incurvamento (mento al petto). Segui il respiro.", cue:"Inspira in apertura, espira in chiusura."},
+    {name:"Open book (rotazione toracica)", dur:40, side:true, q:"open book thoracic rotation stretch", desc:"Su un fianco, ginocchia piegate, braccia tese unite. Apri il braccio sopra ruotando il busto verso terra, segui con lo sguardo.", cue:"Ruota dal <b>torace</b>, non dalla spalla. Bacino fermo."},
+    {name:"Estensione toracica", dur:45, q:"thoracic extension exercise foam roller", desc:"Seduto o su un rotolo dietro la schiena alta: estendi delicatamente la zona dorsale all'indietro, mani dietro la nuca.", cue:"Estendi la parte alta della schiena, non la lombare."},
+    {name:"Wall angels", dur:45, q:"wall angels exercise posture", desc:"Schiena al muro, lombare aderente. Braccia a 'W', falle scorrere su a 'Y' mantenendo il contatto. Torna giù.", cue:"Polsi, gomiti e schiena <b>restano al muro</b>."},
+  ]},
+  { block:"Spalle chiuse in avanti", color:"#f0a35e", items:[
+    {name:"Doorway pec stretch", dur:45, q:"doorway pec stretch chest opener", desc:"In una porta, avambracci sugli stipiti a 90°. Avanza di un passo per allungare i pettorali e aprire il torace.", cue:"Senti l'apertura sul <b>petto</b>, non davanti alla spalla."},
+    {name:"Pull-apart (banda o asciugamano)", dur:40, q:"band pull apart exercise", desc:"Braccia tese davanti con elastico/asciugamano teso. Apri le braccia ai lati stringendo le scapole, torna lento.", cue:"Avvicina le scapole, spalle lontane dalle orecchie."},
+    {name:"Stretch pettorale a terra", dur:40, side:true, q:"lying pec stretch floor", desc:"Prono, distendi un braccio a 90° di lato; ruota il corpo verso quel lato sollevandoti con l'altra mano.", cue:"Respira e lascia cedere la spalla verso il pavimento."},
+    {name:"Thread the needle", dur:40, side:true, q:"thread the needle stretch shoulder", desc:"In quadrupedia, fai passare un braccio sotto il corpo verso il lato opposto, spalla e tempia a terra. Poi riapri verso il soffitto.", cue:"Mobilizza torace e spalla insieme."},
+  ]},
+  { block:"Rinforzo posturale", color:"#c97aff", items:[
+    {name:"Prone cobra (trapezio medio/inferiore)", dur:40, q:"prone cobra exercise posture lower trap", desc:"Prono, fronte verso terra. Solleva petto e braccia ruotando i pollici verso l'alto, stringi le scapole in basso. Tieni la contrazione, poi rilascia lento. Ripeti.", cue:"Rinforza i muscoli <b>deboli</b> che riportano indietro le spalle. Spalle lontane dalle orecchie."},
+    {name:"Serratus wall slide", dur:40, q:"serratus anterior wall slide exercise", desc:"Avambracci sul muro, spingi attivamente in avanti (protrazione) mantenendoli a contatto mentre scorri verso l'alto. Senti lavorare sotto/lateralmente alla scapola.", cue:"Spingi il muro: attiva il <b>dentato anteriore</b>, chiave per la stabilità scapolare."},
+    {name:"Prone Y-T raise", dur:45, q:"prone Y T raises lower trap exercise", desc:"Prono, solleva le braccia a formare una 'Y' (pollici su), tieni 2s, scendi; poi a 'T' (braccia ai lati), tieni 2s. Alterna. Movimento piccolo e controllato.", cue:"Attiva trapezio inferiore e romboidi. Niente slancio."},
+    {name:"Chin tuck attivo (rinforzo collo)", dur:40, q:"deep neck flexor chin tuck hold strengthening", desc:"Supino o contro il muro: retrai il mento e <b>mantieni</b> la contrazione 5-8s allungando la nuca. Rilascia e ripeti. Versione di forza dei flessori profondi.", cue:"Rinforza i flessori profondi del collo: contrasta la testa protratta."},
+  ]},
+  { block:"Cervicale", color:"#7aa2f7", items:[
+    {name:"Chin tucks (doppio mento)", dur:40, q:"chin tucks exercise neck posture", desc:"Seduto dritto, retrai il mento creando un 'doppio mento', allungando la nuca verso l'alto. Tieni 3s, rilascia. Ripeti.", cue:"Allinea la testa <b>sopra</b> le spalle."},
+    {name:"Stretch laterale del collo", dur:30, side:true, q:"lateral neck stretch", desc:"Inclina l'orecchio verso la spalla, mano sopra la testa per un leggerissimo aiuto. Spalla opposta che scende.", cue:"Peso leggero della mano, mai tirare forte."},
+    {name:"Stretch elevatore della scapola", dur:30, side:true, q:"levator scapulae stretch neck", desc:"Ruota la testa a 45° guardando l'ascella, poi inclina lo sguardo verso il basso. Mano dietro la testa per guidare.", cue:"Allunga la zona tra collo e scapola."},
+  ]},
+  { block:"Defaticamento", color:"#5ec8a3", items:[
+    {name:"Posizione del bambino", dur:45, q:"child's pose stretch", desc:"In ginocchio, glutei sui talloni, braccia tese in avanti, fronte a terra. Respira nella zona lombare.", cue:"Allunga le braccia lontano, rilascia tutto."},
+    {name:"Respirazione & allineamento", dur:45, q:"posture alignment breathing exercise", desc:"In piedi o seduto: testa sopra le spalle, scapole basse e indietro, petto aperto. 6 respiri lenti memorizzando la postura corretta.", cue:"Fissa la sensazione della <b>postura aperta</b> da portare con te."},
+  ]},
+];
+
+const ytURL = q => "https://www.youtube.com/results?search_query="+encodeURIComponent(q+" how to");
+
+// ---- build flat list ----
+const FLAT = [];
+ROUTINE.forEach((b,bi)=>{
+  b.items.forEach(it=>{
+    if(it.side){
+      FLAT.push({...it, block:b.block, color:b.color, bi, sideLabel:"Lato DX"});
+      FLAT.push({...it, block:b.block, color:b.color, bi, sideLabel:"Lato SX"});
+    } else {
+      FLAT.push({...it, block:b.block, color:b.color, bi});
+    }
+  });
+});
+
+const totalSec = FLAT.reduce((s,e)=>s+e.dur,0);
+function updateTotalDisplay(){
+  let rest=0;
+  if((document.getElementById('restOpt')||{checked:true}).checked){
+    for(let i=0;i<FLAT.length-1;i++){
+      const b=FLAT[i].block;
+      rest += b==="Mobilità generale" ? 0 : (b==="Rinforzo posturale" ? 30 : 15);
+    }
+  }
+  document.getElementById('totalTime').textContent = "~"+Math.round((totalSec+rest)/60)+" min";
+}
+updateTotalDisplay();
+document.getElementById('exCount').textContent = FLAT.length+" esercizi";
+
+// ---- state ----
+const REST = 15;              // recupero standard
+const REST_STR = 30;          // recupero dopo esercizi di rinforzo (forza)
+const STRENGTH_BLOCK = "Rinforzo posturale";
+const WARMUP_BLOCK = "Mobilità generale";
+// recupero DOPO l'esercizio i: 0 nel riscaldamento, 30s dopo il rinforzo, 15s altrove
+function restDuration(i){
+  if(FLAT[i].block===WARMUP_BLOCK) return 0;
+  if(FLAT[i].block===STRENGTH_BLOCK) return REST_STR;
+  return REST;
+}
+let cur = 0;
+let phase = 'work';        // 'work' | 'rest'
+let remaining = FLAT[0].dur;
+let restDur = REST;        // durata della pausa corrente (per il countdown/anello)
+let running = false;
+let timer = null;
+const R = 76, CIRC = 2*Math.PI*R;
+const REST_COLOR = '#8b9aab';
+
+// ---- elements ----
+const clock=document.getElementById('clock'), phaseLbl=document.getElementById('phaseLbl'),
+  tagline=document.getElementById('tagline'), exName=document.getElementById('exName'),
+  exDesc=document.getElementById('exDesc'), exCue=document.getElementById('exCue'),
+  videoBtn=document.getElementById('videoBtn'),
+  ringFg=document.getElementById('ringFg'), playBtn=document.getElementById('playBtn'),
+  prevBtn=document.getElementById('prevBtn'), nextBtn=document.getElementById('nextBtn'),
+  progFill=document.getElementById('progFill'), stepCount=document.getElementById('stepCount'),
+  soundOpt=document.getElementById('soundOpt'), autoOpt=document.getElementById('autoOpt'),
+  restOpt=document.getElementById('restOpt');
+
+ringFg.style.strokeDasharray = CIRC;
+
+// ---- audio beep ----
+let actx=null;
+function beep(freq=660,dur=0.14){
+  if(!soundOpt.checked) return;
+  try{
+    actx = actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.connect(g); g.connect(actx.destination);
+    o.frequency.value=freq; o.type='sine';
+    g.gain.setValueAtTime(0.18, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime+dur);
+    o.start(); o.stop(actx.currentTime+dur);
+  }catch(e){}
+}
+
+function fmt(s){const m=Math.floor(s/60);return m+":"+String(s%60).padStart(2,'0');}
+
+function render(){
+  const e = FLAT[cur];
+  if(phase==='rest'){
+    const nxt = FLAT[cur+1];
+    tagline.textContent = "Recupero · prossimo esercizio";
+    tagline.style.color = REST_COLOR;
+    exName.textContent = `➡️ ${nxt.name}${nxt.sideLabel?` (${nxt.sideLabel})`:''}`;
+    exDesc.innerHTML = `<span style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px">${nxt.block}</span><br>${nxt.desc}`;
+    if(nxt.cue){exCue.style.display='block'; exCue.innerHTML = "💡 "+nxt.cue; exCue.style.borderLeftColor = nxt.color;}
+    else exCue.style.display='none';
+    videoBtn.style.display='inline-flex';
+    videoBtn.href = ytURL(nxt.q);
+    ringFg.setAttribute('stroke', REST_COLOR);
+    clock.textContent = fmt(remaining);
+    phaseLbl.textContent = restDur>=REST_STR ? "Pausa rinforzo" : "Pausa";
+    ringFg.style.strokeDashoffset = CIRC*(1-remaining/restDur);
+  } else {
+    tagline.textContent = e.block;
+    tagline.style.color = e.color;
+    exName.textContent = e.name;
+    exDesc.innerHTML = e.desc;
+    if(e.cue){exCue.style.display='block'; exCue.innerHTML = "💡 "+e.cue;}
+    else exCue.style.display='none';
+    exCue.style.borderLeftColor = e.color;
+    videoBtn.style.display='inline-flex';
+    videoBtn.href = ytURL(e.q);
+    ringFg.setAttribute('stroke', e.color);
+    clock.textContent = fmt(remaining);
+    phaseLbl.textContent = e.sideLabel || "In corso";
+    ringFg.style.strokeDashoffset = CIRC*(1-remaining/e.dur);
+  }
+  // overall progress
+  let elapsed=0; for(let i=0;i<cur;i++) elapsed+=FLAT[i].dur;
+  elapsed += phase==='rest' ? e.dur : (e.dur-remaining);
+  progFill.style.width = (elapsed/totalSec*100)+"%";
+  stepCount.textContent = `Esercizio ${cur+1} di ${FLAT.length}  ·  ${fmt(elapsed)} / ${fmt(totalSec)} (esercizi)`;
+  prevBtn.disabled = cur===0 && phase==='work';
+  document.querySelectorAll('.ex').forEach(el=>{
+    const i=+el.dataset.i;
+    el.classList.toggle('active', i===cur && phase==='work');
+    el.classList.toggle('done', i<cur || (i===cur && phase==='rest'));
+  });
+}
+
+function tick(){
+  remaining--;
+  // 3 bip scanditi sugli ultimi 3 secondi (countdown di fine esercizio o di fine recupero)
+  if(remaining===3||remaining===2||remaining===1) beep(740,0.13);
+  if(remaining<=0){
+    if(phase==='work'){
+      if(cur >= FLAT.length-1){ beep(1000,0.32); pause(); finishAll(); return; }
+      if(!autoOpt.checked){ beep(1000,0.28); pause(); cur++; phase='work'; remaining=FLAT[cur].dur; render(); return; }
+      const rd = restOpt.checked ? restDuration(cur) : 0;
+      if(rd>0){ beep(1000,0.28); phase='rest'; restDur=rd; remaining=rd; render(); return; }
+      beep(1000,0.28); cur++; phase='work'; remaining=FLAT[cur].dur; render(); return;
+    } else { // recupero finito -> via al prossimo esercizio
+      beep(1000,0.28); cur++; phase='work'; remaining=FLAT[cur].dur; render(); return;
+    }
+  }
+  render();
+}
+
+function play(){
+  running=true; playBtn.textContent="⏸ Pausa";
+  if(actx&&actx.state==='suspended') actx.resume();
+  beep(700,0.1);
+  timer=setInterval(tick,1000);
+}
+function pause(){
+  running=false; playBtn.textContent="▶ Riprendi";
+  clearInterval(timer);
+}
+function toggle(){ running?pause():play(); }
+
+function goto(i){
+  cur=Math.max(0,Math.min(FLAT.length-1,i));
+  phase='work'; remaining=FLAT[cur].dur; render();
+}
+
+function finishAll(){
+  exName.textContent="✅ Routine completata!";
+  exDesc.innerHTML="Ottimo lavoro. Polsi, caviglie, torace e collo sono pronti. Porta con te la postura aperta che hai appena allenato.";
+  exCue.style.display='none';
+  videoBtn.style.display='none';
+  tagline.textContent="Fine";
+  phaseLbl.textContent="Done";
+  clock.textContent="🎉";
+  playBtn.textContent="↻ Ricomincia";
+  progFill.style.width="100%";
+  running=false;
+}
+
+playBtn.addEventListener('click',()=>{
+  if(playBtn.textContent.includes('Ricomincia')){ goto(0); play(); return; }
+  toggle();
+});
+nextBtn.addEventListener('click',()=>{ const wasRun=running; pause(); goto(cur+1); if(wasRun)play(); });
+prevBtn.addEventListener('click',()=>{ const wasRun=running; pause(); goto(cur-1); if(wasRun)play(); });
+
+// ---- build list UI ----
+const listEl=document.getElementById('list');
+let flatIdx=0;
+ROUTINE.forEach(b=>{
+  const wrap=document.createElement('div'); wrap.className='block';
+  const head=document.createElement('div'); head.className='block-head';
+  head.style.background = b.color+"18";
+  const blockSec=b.items.reduce((s,it)=>s+(it.side?it.dur*2:it.dur),0);
+  head.innerHTML=`<span class="dot" style="background:${b.color}"></span>${b.block}<span class="block-time">${Math.round(blockSec/60*10)/10} min</span>`;
+  wrap.appendChild(head);
+  b.items.forEach(it=>{
+    const variants = it.side? ["Lato DX","Lato SX"] : [null];
+    variants.forEach(v=>{
+      const i=flatIdx++;
+      const row=document.createElement('div'); row.className='ex'; row.dataset.i=i;
+      row.innerHTML=`<div class="ex-idx">${i+1}</div>
+        <div class="ex-name">${it.name}${v?`<span class="ex-side">${v}</span>`:''}</div>
+        <a class="ex-vid" href="${ytURL(it.q)}" target="_blank" rel="noopener" title="Guarda il video">▶</a>
+        <div class="ex-dur">${fmt(it.dur)}</div>`;
+      row.querySelector('.ex-vid').addEventListener('click',ev=>ev.stopPropagation());
+      row.addEventListener('click',()=>{ const wasRun=running; pause(); goto(i); if(wasRun)play(); });
+      wrap.appendChild(row);
+    });
+  });
+  listEl.appendChild(wrap);
+});
+
+// legend
+const legend=document.getElementById('legend');
+const seen=new Set();
+ROUTINE.forEach(b=>{ if(seen.has(b.block))return; seen.add(b.block);
+  const s=document.createElement('span');
+  s.innerHTML=`<span class="dot" style="background:${b.color}"></span>${b.block}`;
+  legend.appendChild(s);
+});
+
+restOpt.addEventListener('change', updateTotalDisplay);
+
+// evidence toggle
+const evToggle=document.getElementById('evToggle'), evBody=document.getElementById('evBody');
+evToggle.addEventListener('click',()=>{
+  evToggle.classList.toggle('open');
+  evBody.classList.toggle('open');
+});
+
+render();
+</script>
+</body>
+</html>
